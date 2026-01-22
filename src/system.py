@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from datetime import date
 from typing import Optional
 from copy import deepcopy
 
@@ -51,7 +52,7 @@ def _validate_item(item: Item) -> None:
     if not item.task_name or not item.task_name.strip():
         raise ValidationError("task_name cannot be empty")
     
-    if item.due_date < item.start_date:
+    if date.fromisoformat(item.due_date) < date.fromisoformat(item.start_date): #Make sure due date is after start date
         raise ValidationError("due_date cannot be before start_date")
 
 def create(item: Item) -> Item:
